@@ -54,6 +54,11 @@ is `1b73c61f3aedd42879f0652dddd825861c4410b419d186994c2bb836cff3e97b`. The CI pa
 rebuilds the manuscript, checks its extracted text against the tracked PDF, and runs
 `ci/verify_text.py` on the title, identifiers, theorem constants and peer-review disclosure.
 
+The `holstein-pair-ceiling-all-dimensions-paper` CI artifact contains `main.pdf`, `main.tex`,
+`refs.bib`, `figures/argument-map.pdf`, and `figures/dimension-ceilings.pdf`. Run the pinned
+compile command from the extracted artifact root, without the `paper/` prefix. Both figure
+PDFs are inputs; the README PNG and the figure generator are not needed to rebuild the paper.
+
 ## Statement comparison and reference normalization
 
 `CHANGES-READABLE.md` records the command and output for comparing all theorem-like

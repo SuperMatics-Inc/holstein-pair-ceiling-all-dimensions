@@ -141,6 +141,8 @@ the compiler, the driver, the pinned epoch and the digest of every build input.
 installs, rebuilds the manuscript, checks the rebuilt text against tracked `paper/main.pdf`,
 verifies both manifests, builds the release archive from the commit, unpacks it and runs
 the replay's default, `--verify` and `--mutants` modes on the unpacked copy.
+The CI paper artifact includes the manuscript sources and both figure PDFs needed to
+rebuild the paper. See [`BUILD.md`](BUILD.md) for the artifact layout.
 
 ## Byte custody
 

@@ -47,6 +47,13 @@ changed. CI checks the tracked and rebuilt PDF text and public source prose for 
 dashes. Both CI jobs retain their exact-byte pins for the current manuscript artifacts;
 the existing replay pins and assertions are unchanged.
 
+Review r3: the CI paper artifact now includes `figures/argument-map.pdf` and
+`figures/dimension-ceilings.pdf` alongside `main.pdf`, `main.tex`, and `refs.bib`. A clean
+scratch tree containing exactly those five files compiled with Tectonic 0.17.0 and
+`SOURCE_DATE_EPOCH=1795132800` (exit 0). The output was byte-identical to `paper/main.pdf`.
+No manuscript, figure, citation, or replay pins changed; the manifest pins the updated
+workflow and build documentation. No hosted CI or artifact upload ran for this check.
+
 ## Statement corrections
 
 In Proposition “Dimension-free joint budget,” the sole change is punctuation in an inclusive

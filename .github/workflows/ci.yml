@@ -174,4 +174,6 @@ jobs:
             paper/main.pdf
             paper/main.tex
             paper/refs.bib
+            paper/figures/argument-map.pdf
+            paper/figures/dimension-ceilings.pdf
           if-no-files-found: error
