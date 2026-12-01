@@ -3,18 +3,18 @@
 Readable revision, 30 November 2026. The original preprint and replay supplement remain the
 version 1.0.0 deposits identified by the DOIs in `README.md` and `CITATION.cff`. This repository
 also contains a local readable manuscript revision that has not been deposited. Its PDF is
-17 pages, compared with 15 pages in the original preprint. The replay program and its
+18 pages, compared with 15 pages in the original preprint. The replay program and its
 certificate inputs are unchanged.
 
 ## Current artifact sizes and digests
 
 | File | Size (bytes) | SHA-256 |
 | :-- | --: | :-- |
-| `paper/main.tex` | 51662 | `9008f84c59a6746bcdce1642ce72677b9a2626db116e292f953e553c575fc78d` |
-| `paper/refs.bib` | 2362 | `dcf25882cc003db239fd14a17778e0b754787445d2c2461e5fe34392f3bb1555` |
-| `paper/main.pdf` | 205500 | `4aeb59e29692e834aa5fc0394fbd2c1ae489803e7d2a5d218044bfc146c7980a` |
-| `paper/figures/make_figures.py` | 4716 | `e3ca2532bb874a3aab57fdff19c2551a903189635cbe1698493ee39c6c6cad0d` |
-| `paper/figures/argument-map.pdf` | 20035 | `c52331ce282976eae747b701910066ee74bf329504c283eccb8b5f61bced4ead` |
+| `paper/main.tex` | 52172 | `fc82dfcd0fc0075b621f5a0aa25f7098d30c9c9a56e4b540adb716b63b273781` |
+| `paper/refs.bib` | 2373 | `3680bc691d6d6b33b63370e3e7ccb08e71f9792f750edc5f5f665a60fcdc6104` |
+| `paper/main.pdf` | 207171 | `ac3a2e773edc891d9165e4490d097eca54bbfa2a77f7111c0e0fb1c49dc26401` |
+| `paper/figures/make_figures.py` | 4882 | `8ea280f6da6388f986e3b29a27142a754f40b62906d6b00e328de50cb872e5c2` |
+| `paper/figures/argument-map.pdf` | 20055 | `041c8431054652a143abc0a796ce0def96f55d42c15116fae77498e711834226` |
 | `paper/figures/dimension-ceilings.pdf` | 18297 | `0938c5d43666fed401087e8bb7331cf00b72dfa11669078d9c63ba990ee0c169` |
 | `paper/figures/dimension-ceilings.png` | 47208 | `74d5ca16f8de190a290a98749622b56e6fe3e73b273f8fc0c0ae1eb9ca529807` |
 | `replay/replay.py` | 22466 | `9f447e681545357281b316b43fa483e9d41631990c4f9644ce25375c1fa4a84b` |
@@ -32,13 +32,15 @@ files.
 The revision was built with Tectonic 0.17.0 and the bundled TeX distribution. The epoch is
 fixed at `SOURCE_DATE_EPOCH=1795132800` (2026-11-20T00:00:00Z).
 
-From the repository root, regenerate the figures and PDF with:
+From the repository root, rebuild the manuscript with the tracked figures:
 
 ```sh
-python -B paper/figures/make_figures.py
 mkdir -p paper/_build
 SOURCE_DATE_EPOCH=1795132800 tectonic -X compile paper/main.tex --keep-logs --outdir paper/_build
 ```
+
+To regenerate the figures separately, run
+`SOURCE_DATE_EPOCH=1795132800 python -B paper/figures/make_figures.py` with Matplotlib.
 
 The figure script writes the proof roadmap and exact dimension-ceiling plot as vector PDFs,
 plus the dimension-ceiling PNG used in the README. The plotted values use the theorem formulas
@@ -46,8 +48,8 @@ for integer `d = 1,...,8`; they are not measurements. The roadmap reflects the s
 structure.
 
 The observed Tectonic build exited 0. Its log has 0 `Overfull` lines, 0 `Underfull` lines, no
-undefined references or citations, and no TeX warnings. The output is 17 pages and its SHA-256
-is `abaf373182de2ec7c098307dcc88d960f637c4eba17b75a16f07527db7aba028`. The CI paper job
+undefined references or citations, and no TeX warnings. The output is 18 pages and its SHA-256
+is `ac3a2e773edc891d9165e4490d097eca54bbfa2a77f7111c0e0fb1c49dc26401`. The CI paper job
 rebuilds the manuscript, checks its extracted text against the tracked PDF, and runs
 `ci/verify_text.py` on the title, identifiers, theorem constants and peer-review disclosure.
 

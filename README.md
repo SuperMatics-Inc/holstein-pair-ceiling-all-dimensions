@@ -5,22 +5,24 @@ Davis Rens, SuperMatics Inc., [ORCID 0000-0001-5839-5197](https://orcid.org/0000
 
 ## Summary
 
-Strong coupling limits how far on-site electron-pair correlations extend in the spinful Holstein model. In three dimensions, the paper proves exponential decay above ceilings `27900 t^2/U` for all torus sizes `N >= 4` and `22800 t^2/U` for even sizes; in every integer dimension `d >= 1`, the corresponding constants are `5750 d^3` and `4600 d^3`. The bounds are uniform in every phonon frequency `Omega > 0` and real common chemical potential, require no smallness condition on `t/U`, and transfer to translation-invariant thermodynamic canonical limits at interior density, including balanced separately fixed spin sectors. The plot shows exact theorem constants for integer `d = 1,...,8`, not measured temperatures.
+The paper proves that equal-time on-site electron-pair correlations in the spinful Holstein model decay exponentially above a strong-coupling ceiling. In three dimensions it bounds `k_B T_pair` by `27900 t^2/U` on all tori of side `N >= 4` and by `22800 t^2/U` on even tori; in every integer dimension `d >= 1` the corresponding bounds are `5750 d^3 t^2/U` and `4600 d^3 t^2/U`. The finite-volume bounds are grand-canonical, uniform in every phonon frequency `Omega > 0` and real common chemical potential, and require no smallness condition on `t/U`. They transfer to translation-invariant thermodynamic limits at interior density, for both total-number canonical states and balanced separately fixed spin-number states. The plot shows exact coefficients in these bounds for integer `d = 1,...,8`, not measured temperatures.
 
 ![Exact theorem ceiling constants for integer dimensions 1 through 8; plotted bounds, not measurements](paper/figures/dimension-ceilings.png)
 
+Here `t` is the hopping, `F` the electron-phonon coupling, `K` the oscillator force constant, `U = F^2/K` the coupling energy, `k_B` Boltzmann's constant, `T_pair` the ceiling for exponential pair decay, `beta = 1/(k_B T)` the inverse thermal energy, `mu_c` the common chemical potential, and `dist(x,y)` graph distance.
+
 | Result | Conditions and scope | Bound | Status |
 | :-- | :-- | :-- | :-- |
-| Cubic pair decay | Spinful nearest-neighbour Holstein model on `(Z/NZ)^3`; every `N >= 4`, `t >= 0`, `U > 0`, every `Omega > 0`, and every real common `mu_c`, with no smallness condition on `t/U`; all sizes require `beta t^2/U <= 1/27900`, and even `N >= 4` requires `beta t^2/U <= 1/22800`. | For `x != y`, decay ratio `99/100` and prefactor `11/100`; ceilings `27900 t^2/U` for all sizes and `22800 t^2/U` for even sizes. | proved, Theorem “Cubic pair clustering” |
-| General-dimensional pair decay | Spinful nearest-neighbour Holstein model on `(Z/NZ)^d`; every integer `d >= 1`, `N >= 4`, `t >= 0`, `U > 0`, every `Omega > 0`, and every real common `mu_c`, with no smallness condition on `t/U`; all sizes require `beta t^2/U <= 1/(5750 d^3)`, and even `N >= 4` requires `beta t^2/U <= 1/(4600 d^3)`. | For `x != y`, decay ratio `99/100` and prefactor `9/40`; ceilings `5750 d^3 t^2/U` for all sizes and `4600 d^3 t^2/U` for even sizes. | proved, Theorem “A cubic-growth dimensional ceiling” |
-| Canonical transfer | Translation-invariant thermodynamic limits of total-number canonical states at each `rho in (0,2)`, and balanced separately fixed spin-number sectors at each such density; not a uniform finite-volume estimate, an imbalanced-sector claim, or a result at nonzero pair source. | The corresponding theorem conclusions transfer under these conditions. | proved, Corollary “Canonical thermodynamic limits” |
+| Cubic pair decay | Spinful nearest-neighbour Holstein model on `(Z/NZ)^3`; every `N >= 4`, `t >= 0`, `U > 0`, every `Omega > 0`, and every real common `mu_c`, with no smallness condition on `t/U`; all sizes require `beta t^2/U <= 1/27900`, and even `N >= 4` requires `beta t^2/U <= 1/22800`. | Absolute equal-time on-site grand-canonical correlator at `x != y`: at most `(11/100)(99/100)^dist(x,y)`. Bounds on `k_B T_pair`: `27900 t^2/U` for all sizes and `22800 t^2/U` for even sizes. | proved, Theorem “Cubic pair clustering” |
+| General-dimensional pair decay | Spinful nearest-neighbour Holstein model on `(Z/NZ)^d`; every integer `d >= 1`, `N >= 4`, `t >= 0`, `U > 0`, every `Omega > 0`, and every real common `mu_c`, with no smallness condition on `t/U`; all sizes require `beta t^2/U <= 1/(5750 d^3)`, and even `N >= 4` requires `beta t^2/U <= 1/(4600 d^3)`. | Absolute equal-time on-site grand-canonical correlator at `x != y`: at most `(9/40)(99/100)^dist(x,y)`. Bounds on `k_B T_pair`: `5750 d^3 t^2/U` for all sizes and `4600 d^3 t^2/U` for even sizes. | proved, Theorem “A cubic-growth dimensional ceiling” |
+| Canonical transfer | Translation-invariant thermodynamic limits of total-number canonical states and of balanced separately fixed spin-number states, both at each `rho in (0,2)`; not a uniform finite-volume estimate, an imbalanced-sector claim, or a result at nonzero pair source. | The corresponding theorem conclusions transfer under these conditions. | proved, Corollary “Canonical thermodynamic limits” |
 
 | | |
 | :-- | :-- |
 | Preprint | [10.5281/zenodo.24417313](https://doi.org/10.5281/zenodo.24417313) |
 | Replay supplement | [10.5281/zenodo.24417315](https://doi.org/10.5281/zenodo.24417315) |
 | Original version | 1.0.0, 21 November 2026 |
-| Manuscript | [`paper/main.pdf`](paper/main.pdf), 17 pages |
+| Manuscript | [`paper/main.pdf`](paper/main.pdf), 18 pages |
 
 This repository derives from the tagged release tree of that preprint. The DOIs above
 identify the original deposited preprint and replay supplement; this local readable copy
@@ -28,25 +30,26 @@ is not a new deposition. The current manuscript source, PDF and complete replay
 supplement are pinned byte for byte through [`MANIFEST.sha256`](MANIFEST.sha256) and
 [`replay/SHA256SUMS`](replay/SHA256SUMS).
 
+**Erratum (punctuation only).** In “Dimension-free joint budget,” the equation range now uses “through” in place of the dash. Both endpoints and the inclusive range are unchanged; no mathematical statement has changed.
+
 ## The result
 
 For the spinful nearest-neighbour Holstein model on the cubic torus `(Z/NZ)^3`, with
 `U = F^2/K > 0`, hopping `t >= 0`, every phonon frequency `Omega > 0`, every real common
 chemical potential and every side `N >= 4`:
 
-- if `beta t^2/U <= 1/27900`, then for every pair `x != y` the equal-time on-site pair
-  correlations obey `|<Delta_x^dag Delta_y>| <= (11/100)(99/100)^dist(x,y)`, their rows
-  are uniformly summable, and the clustering temperature of that correlator obeys
-  `k_B T_pair <= 27900 t^2/U`;
+- if `beta t^2/U <= 1/27900`, then for every pair `x != y` the absolute equal-time on-site
+  grand-canonical correlator is bounded by `(11/100)(99/100)^dist(x,y)`. Its rows are
+  uniformly summable, and `k_B T_pair <= 27900 t^2/U`;
 - on even cubic tori the same decay holds under the weaker hypothesis
   `beta t^2/U <= 1/22800`, hence `k_B T_pair <= 22800 t^2/U`.
 
-For every integer `d >= 1` and every `N >= 4` the same scheme gives the ceilings
-`C_all(d) = 5750 d^3` and `C_even(d) = 4600 d^3`, with prefactor `9/40` and the same decay
-ratio `99/100`. Every statement is uniform in `Omega > 0`, in the volume and in the real
-common chemical potential, with no smallness condition on `t/U`, and transfers to
-translation-invariant thermodynamic canonical limits at interior density, including
-balanced separately fixed spin sectors.
+For every integer `d >= 1` and every `N >= 4` the same scheme gives coefficients
+`C_all(d) = 5750 d^3` and `C_even(d) = 4600 d^3` in the bound on `k_B T_pair`, with prefactor
+`9/40` and the same decay ratio `99/100`. The grand-canonical bounds are uniform in
+`Omega > 0`, volume and real common chemical potential, with no smallness condition on
+`t/U`. They transfer to translation-invariant thermodynamic limits at interior density,
+for both total-number canonical states and balanced separately fixed spin-number states.
 
 The earlier released hypercubic constant is `C_old(d) = 442368 d^2 (d+1)^2`, with
 `C_old(3) = 63700992`. The cubic constant here is smaller by the exact factor
@@ -64,8 +67,8 @@ expansion.
 
 ## What the paper does not claim
 
-The bounds are on `T_pair`, a clustering temperature of one two-point function, never on a
-measured critical temperature. No material is claimed and no superconductivity is claimed;
+The bounds are on `k_B T_pair`, the thermal energy associated with exponential clustering of
+one two-point function, not a measured critical temperature. No material or superconductivity is claimed;
 no phase transition is proved or excluded. The constants are not globally optimal, and the
 `O(d^3)` theorem is not an optimal asymptotic-dimensionality assertion. The analytical
 arguments are supplemented by the finite arithmetic checks below; neither those checks nor
@@ -79,7 +82,7 @@ outward-interval arithmetic. It verifies arithmetic, not analysis.
 
 | Path | What it is |
 | :-- | :-- |
-| `paper/main.pdf` | The current readable manuscript, 17 pages. |
+| `paper/main.pdf` | The current readable manuscript, 18 pages. |
 | `paper/main.tex` | The LaTeX source that produces that PDF. |
 | `paper/refs.bib` | The bibliography. |
 | `paper/figures/argument-map.pdf` | The proof-structure diagram. |

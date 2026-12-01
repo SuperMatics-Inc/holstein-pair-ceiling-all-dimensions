@@ -34,16 +34,20 @@ SuperMatics Inc.\\
 \begin{abstract}
 We prove a uniform-frequency ceiling for equal-time on-site electronic pair
 correlations in the spinful nearest-neighbour Holstein model on
-$(\mathbb Z/N\mathbb Z)^3$. With $U=F^2/K>0$, hopping $t\ge0$, arbitrary real
-common chemical potential and every phonon frequency $\Omega>0$, the bound is
-$k_B T_{\mathrm{pair}}\le27900\,t^2/U$ for all $N\ge4$, improved to
-$22800\,t^2/U$ for even $N$. At the corresponding thresholds, distinct-site
-pair correlations are bounded by $(11/100)(99/100)^{\dist(x,y)}$.
-For every integer $d\ge1$ we also prove the ceilings
-$5750d^3t^2/U$ for all $N\ge4$ and $4600d^3t^2/U$ for even $N$.
-The bounds transfer to translation-invariant thermodynamic canonical limits at
-interior density, including balanced spin sectors. The cubic all-size constant
-is about $2283$ times smaller than the earlier released hypercubic constant.
+$(\mathbb Z/N\mathbb Z)^3$, where $N\ge4$ is the torus side length. With
+electron-phonon coupling $F$, oscillator force constant $K>0$, and
+$U=F^2/K>0$, the bound holds for hopping $t\ge0$, any real common chemical
+potential and every phonon frequency $\Omega>0$. Write $T_{\mathrm{pair}}$ for
+the pair-correlation ceiling and $k_B$ for Boltzmann's constant. In three
+dimensions, $k_B T_{\mathrm{pair}}\le27900\,t^2/U$ for all sizes and
+$k_B T_{\mathrm{pair}}\le22800\,t^2/U$ for even sizes. At those thresholds the
+absolute grand-canonical correlator between distinct sites $x,y$ is bounded
+by $(11/100)(99/100)^{\dist(x,y)}$, with $\dist(x,y)$ their graph distance.
+For every integer $d\ge1$, the corresponding bounds on $k_BT_{\mathrm{pair}}$
+are $5750d^3t^2/U$ and $4600d^3t^2/U$. The bounds transfer to
+translation-invariant canonical thermodynamic limits at interior density,
+including balanced spin sectors. The cubic all-size constant is about
+$2283$ times smaller than the earlier released hypercubic constant.
 The proof combines an exact two-site trace, bridge multiplicities, proper
 edge-colour H\"older decoupling, rooted-support enumeration, a degree-$2d$
 Raney majorant, and a source-augmented polymer expansion. Every finite
@@ -55,11 +59,13 @@ superconducting transition temperature $T_c$.
 
 \section{Overview}\label{sec:overview}
 
-The question is how strong coupling limits the spatial reach of on-site electron-pair correlations in the spinful Holstein model. We prove exponential bounds for an equal-time, two-point pair correlator, uniform over the stated phonon frequencies, torus sizes and real common chemical potentials. This gives a nonperturbative, frequency-uniform constraint on a local pairing diagnostic without an additional smallness cutoff on $t/U$. In three dimensions, the all-size and even-size ceilings are $27900t^2/U$ and $22800t^2/U$. For every integer dimension $d\ge1$, the corresponding ceilings grow as $5750d^3t^2/U$ and $4600d^3t^2/U$.
+How far can on-site electron-pair correlations reach in the spinful Holstein model at strong coupling? On a nearest-neighbour torus of side $N\ge4$ in $d$ dimensions, let $t\ge0$ denote the hopping, $F$ the electron-phonon coupling and $K>0$ the oscillator force constant. The coupling energy is $U=F^2/K>0$. We prove exponential decay of the equal-time grand-canonical pair correlator above a ceiling $T_{\mathrm{pair}}$ for every phonon frequency $\Omega>0$ and real common chemical potential $\mu_c$, with no smallness cutoff on $t/U$. With Boltzmann's constant $k_B$, the bounds on $k_B T_{\mathrm{pair}}$ in three dimensions are $27900t^2/U$ for all sizes and $22800t^2/U$ for even sizes; in any integer dimension $d\ge1$ they are $5750d^3t^2/U$ and $4600d^3t^2/U$, respectively.
 
-Here $N$ is the torus side length, $d$ the spatial dimension, and $t\ge0$ the hopping. The electron-phonon coupling is $F$, the oscillator force constant is $K>0$, and $U=F^2/K>0$. The phonon frequency is $\Omega>0$, and $\mu_c$ is any real common chemical potential. We write $\beta=1/(k_BT)$, with $k_B$ Boltzmann's constant; for sites $x,y$, $\dist(x,y)$ is graph distance. The operator $c_{x\sigma}$ annihilates a spin-$\sigma$ electron at $x$, and $\Delta_x=c_{x\downarrow}c_{x\uparrow}$ is the physical on-site pair field. For canonical states, $\rho$ denotes total particle density. The ceiling $T_{\mathrm{pair}}$ refers to exponential decay of this correlator, not to a measured transition temperature.
+For temperature $T$, write $\beta=1/(k_BT)$. The operator $c_{x\sigma}$ annihilates a spin-$\sigma$ electron at site $x$, and $\Delta_x=c_{x\downarrow}c_{x\uparrow}$ is the on-site pair field. Write $G_{xy}=|\langle\Delta_x^\dagger\Delta_y\rangle_{\GC}|$ for the absolute equal-time grand-canonical correlator and $\dist(x,y)$ for graph distance between sites $x$ and $y$. For canonical states, $\rho$ denotes total particle density. The ceiling $T_{\mathrm{pair}}$ concerns exponential decay of this correlator, not a measured transition temperature.
 
-Figure~\ref{fig:argument} sketches the proof route. Table~\ref{tab:overview} collects the quantitative results and their full scope conditions. The bounds concern this two-point function only: they make no claim about a material, and establish neither the presence nor the absence of a phase transition.
+Figure~\ref{fig:argument} maps the proof. Table~\ref{tab:overview} gives the bounds and hypotheses. The results concern one two-point function, not any material or the presence or absence of a phase transition.
+
+\paragraph{Organisation.} Section~\ref{sec:model} states the model and theorems, compares the constants, and sketches the proof. The cubic proof is in Appendices~\ref{sec:contours} through~\ref{sec:source}; the general-dimensional proof and canonical transfer are in Appendices~\ref{sec:general} and~\ref{sec:canonical}. Appendix~\ref{sec:certificate} describes the arithmetic checks and their limits.
 
 \begin{figure}[H]
 \centering
@@ -73,14 +79,16 @@ Figure~\ref{fig:argument} sketches the proof route. Table~\ref{tab:overview} col
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{L{0.88in}L{2.75in}L{1.78in}L{0.72in}}
 \textbf{Result}&\textbf{Conditions and scope}&\textbf{Bound}&\textbf{Status and location}\\\hline
-Cubic pair decay&Spinful nearest-neighbour Holstein model on $(\mathbb Z/N\mathbb Z)^3$, every $N\ge4$, $t\ge0$, $U>0$, every $\Omega>0$ and every real common $\mu_c$, with no smallness condition on $t/U$. For all sizes, $\beta t^2/U\le1/27900$; for even $N\ge4$, $\beta t^2/U\le1/22800$.&For $x\ne y$, decay ratio $99/100$ with prefactor $11/100$. Ceilings: $27900t^2/U$ for all sizes and $22800t^2/U$ for even sizes.&proved; Theorem~\ref{thm:cubic}\\
-General-dimensional pair decay&Spinful nearest-neighbour Holstein model on $(\mathbb Z/N\mathbb Z)^d$, every integer $d\ge1$ and $N\ge4$, $t\ge0$, $U>0$, every $\Omega>0$ and every real common $\mu_c$, with no smallness condition on $t/U$. All sizes use $\beta t^2/U\le1/(5750d^3)$; even $N\ge4$ use $\beta t^2/U\le1/(4600d^3)$.&For $x\ne y$, decay ratio $99/100$ with prefactor $9/40$. Ceilings: $5750d^3t^2/U$ for all sizes and $4600d^3t^2/U$ for even sizes.&proved; Theorem~\ref{thm:general}\\
-Canonical transfer&Translation-invariant thermodynamic limits of total-number canonical states at each $\rho\in(0,2)$, and balanced separately fixed spin-number sectors at each such density. Not a uniform finite-volume estimate, an imbalanced-sector claim, or a result at nonzero pair source.&The corresponding theorem conclusions transfer under these conditions.&proved; Corollary~\ref{cor:canonical}\\\hline
+Cubic pair decay&Spinful nearest-neighbour Holstein model on $(\mathbb Z/N\mathbb Z)^3$, every $N\ge4$, $t\ge0$, $U>0$, every $\Omega>0$ and every real common $\mu_c$, with no smallness condition on $t/U$. For all sizes, $\beta t^2/U\le1/27900$; for even $N\ge4$, $\beta t^2/U\le1/22800$.&Grand-canonical, $x\ne y$: $G_{xy}\le$ $(11/100)(99/100)^{\dist(x,y)}$. Bounds on $k_BT_{\mathrm{pair}}$: $27900t^2/U$ for all sizes, $22800t^2/U$ for even sizes.&proved; Theorem~\ref{thm:cubic}\\
+General-dimensional pair decay&Spinful nearest-neighbour Holstein model on $(\mathbb Z/N\mathbb Z)^d$, every integer $d\ge1$ and $N\ge4$, $t\ge0$, $U>0$, every $\Omega>0$ and every real common $\mu_c$, with no smallness condition on $t/U$. All sizes use $\beta t^2/U\le1/(5750d^3)$; even $N\ge4$ use $\beta t^2/U\le1/(4600d^3)$.&Grand-canonical, $x\ne y$: $G_{xy}\le$ $(9/40)(99/100)^{\dist(x,y)}$. Bounds on $k_BT_{\mathrm{pair}}$: $5750d^3t^2/U$ for all sizes, $4600d^3t^2/U$ for even sizes.&proved; Theorem~\ref{thm:general}\\
+Canonical transfer&Translation-invariant thermodynamic limits of total-number canonical states and of balanced separately fixed spin-number states, both at each $\rho\in(0,2)$. Not a uniform finite-volume estimate, an imbalanced-sector claim, or a result at nonzero pair source.&The corresponding theorem conclusions transfer under these conditions.&proved; Corollary~\ref{cor:canonical}\\\hline
 \end{tabular}
 \caption{Results at a glance. Each row states its model, conditions, boundary sizes, constants and ensemble scope.}\label{tab:overview}
 \end{table}
 
+\begin{samepage}
 The general-dimensional theorem uses one formula for every integer $d$, while the separate cubic theorem gives the sharper values at $d=3$. Both bounds control decay of the stated pair correlator above their ceilings; they are not predictions of an ordering temperature. The canonical conclusion applies to translation-invariant thermodynamic limits at interior density, not to a uniform finite-volume estimate for a chosen sector.
+\par\end{samepage}
 
 \section{Model, statements and comparison}\label{sec:model}
 
@@ -157,10 +165,10 @@ proof-assistant verification.
 
 The earlier released hypercubic bound~\cite{rensCubic},
 \DOI{10.5281/zenodo.24412193}, is
-\[
+\begin{equation}\label{eq:earlier-bound}
 C_{\mathrm{old}}(d)=442368d^2(d+1)^2,
 \qquad C_{\mathrm{old}}(3)=63700992.
-\]
+\end{equation}
 Its all-size cubic constant divided by $27900$ is exactly $1769472/775$,
 approximately $2283.19$. The corresponding even-size ratio is $1327104/475$,
 approximately $2793.90$. The previously released two-dimensional
@@ -178,19 +186,19 @@ criterion~\cite{kotecky1986} and correlation-expansion framework~\cite{uelschi20
 No numerical estimate of $T_c$, finite-frequency pair-hopping formula, or
 new quantitative literature claim is used in the proof.
 
-Figure~\ref{fig:ceilings} compares the exact dimension-dependent constants with the earlier all-size expression. It displays integer dimensions only; the comparison does not assert global optimality.
+Write $C$ for the dimensionless coefficient in the ceiling $k_BT_{\mathrm{pair}}\le Ct^2/U$. Figure~\ref{fig:ceilings} compares the exact dimension-dependent coefficients with the earlier all-size coefficient. It displays integer dimensions only and does not assert global optimality.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.94\linewidth]{figures/dimension-ceilings.pdf}
-\caption{Exact ceiling constants for integer $d=1,\ldots,8$: $C_{\mathrm{all}}(d)=5750d^3$ and $C_{\mathrm{even}}(d)=4600d^3$ from Theorem~\ref{thm:general}, and the earlier all-size $C_{\mathrm{old}}(d)=442368d^2(d+1)^2$ from Section~\ref{sec:model}. The plotted quantities are constants in the bound $k_BT_{\mathrm{pair}}\le Ct^2/U$, not measured temperatures. Source: the exact formulas in \texttt{paper/main.tex}; plotted values are generated by \texttt{paper/figures/make\_figures.py}.}\label{fig:ceilings}
+\caption{Exact ceiling constants for integer $d=1,\ldots,8$: $C_{\mathrm{all}}(d)=5750d^3$ and $C_{\mathrm{even}}(d)=4600d^3$ from Theorem~\ref{thm:general}, and the earlier all-size $C_{\mathrm{old}}(d)=442368d^2(d+1)^2$ from equation~\eqref{eq:earlier-bound}. The plotted quantities are constants in the bound $k_BT_{\mathrm{pair}}\le Ct^2/U$, not measured temperatures. Source: the exact formulas in \texttt{paper/main.tex}; plotted values are generated by \texttt{paper/figures/make\_figures.py}.}\label{fig:ceilings}
 \end{figure}
 
 \subsection{Proof idea and scope}\label{sec:proofidea}
 
 The proof first uses a local transformation to express the phonon contribution along each chronological trajectory as a positive contraction. Removing fermionic signs then gives a signless upper bound without restricting the hopping orders or the phonon frequency. A connected-support expansion organizes the remaining terms by the physical edges they use. Bridge parity forces each active bridge to carry at least two hops; proper edge colourings and rooted-support counts control the number and weight of those supports.
 
-An exact two-site trace bounds each bond contribution uniformly in the common chemical potential. For the pair correlator, a source expansion adds a bounded set of source edges, and a Kotecky-Preiss criterion controls the resulting connected clusters. In dimension $d$, the physical degree is $2d$; a Raney tree majorant controls the support tail, while a dimension-independent source budget gives the stated cubic dependence. Theorem~\ref{thm:cubic} is proved in Appendices~\ref{sec:contours} to~\ref{sec:cubicbudget} and~\ref{sec:source}; the dimension-dependent extension and canonical transfer are proved in Appendices~\ref{sec:general} to~\ref{sec:canonical}. The arithmetic checks and their limits are described in Appendix~\ref{sec:certificate}.
+An exact two-site trace bounds each bond contribution uniformly in the common chemical potential. For the pair correlator, a source expansion adds a bounded set of source edges, and a Kotecky-Preiss criterion controls the resulting connected clusters. In dimension $d$, the physical degree is $2d$; a Raney tree majorant controls the support tail, while a dimension-independent source budget gives the stated cubic dependence.
 
 The constants are not globally optimal, and the cubic growth in $d$ is not claimed to be asymptotically optimal. No measured critical temperature is predicted, no material is claimed, and no phase transition is proved or excluded.
 

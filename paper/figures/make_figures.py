@@ -95,9 +95,15 @@ def make_argument_map() -> None:
     )
     ax.annotate(
         "",
-        xy=(3.225, 0.91),
-        xytext=(3.225, 1.16),
-        arrowprops={"arrowstyle": "-|>", "color": INK, "lw": 1.1},
+        xy=(4.29, 0.72),
+        xytext=(boxes[-1][0] + width / 2, bottom - 0.035),
+        arrowprops={
+            "arrowstyle": "-|>",
+            "connectionstyle": "angle,angleA=90,angleB=0,rad=4",
+            "color": INK,
+            "lw": 1.1,
+            "shrinkA": 0,
+        },
     )
     ax.annotate(
         "",

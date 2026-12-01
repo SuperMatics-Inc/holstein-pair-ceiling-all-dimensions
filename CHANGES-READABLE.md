@@ -5,26 +5,27 @@ Revision date: 30 November 2026. Baseline: `origin/main` at
 
 The deposited manuscript had 15 pages, size 160763 bytes and SHA-256
 `3dfdcf009cd20cf115b32570c195ef86dc07b74a3994e01eebad204d35f6108c`. The readable
-revision has 17 pages, size 205500 bytes and SHA-256
-`4aeb59e29692e834aa5fc0394fbd2c1ae489803e7d2a5d218044bfc146c7980a`. The revision is
+revision has 18 pages, size 207171 bytes and SHA-256
+`ac3a2e773edc891d9165e4490d097eca54bbfa2a77f7111c0e0fb1c49dc26401`. The revision is
 local and has not been deposited; the preprint and replay DOIs continue to identify their
 original deposits.
 
 ## Manuscript organization
 
-The opening Overview and Results at a glance table state the central results and their
-conditions in plain language. The exact cubic and general-dimensional theorem statements and
-the canonical-limit corollary remain in the main text under “Model, statements and
-comparison”; the short “Proof idea and scope” subsection gives the route and appendix
-pointers. The full derivations and proofs remain in Appendices A through J. All 15
-theorem-like statements, including eight lemmas and four propositions, are preserved under
-the normalized comparison below.
+The Overview and results table identify the finite-volume correlator as grand-canonical,
+give its prefactors and decay rate, and express the ceilings in energy units as bounds on
+`k_B T_pair`. The canonical row limits both kinds of canonical states to translation-invariant
+thermodynamic limits at interior density. The Overview defines the notation before the table
+and uses an Organisation paragraph to point to the proofs. The exact theorems and corollary
+remain under “Model, statements and comparison”; “Proof idea and scope” gives the proof sketch.
+The full derivations and proofs remain in Appendices A through J. All 15 theorem-like
+statements, including eight lemmas and four propositions, match under the comparison below.
 
 ## Figures and sources
 
 - `paper/figures/argument-map.pdf` is the schematic proof roadmap. Its nodes and order follow
-the argument and appendix structure in `paper/main.tex`; it introduces no measured or
-simulated values.
+  the argument and appendix structure in `paper/main.tex`; the arrow from dimensional bounds
+  leads to the polymer criterion. It introduces no measured or simulated values.
 - `paper/figures/dimension-ceilings.pdf` plots the exact formulas
   `C_all(d) = 5750 d^3` and `C_even(d) = 4600 d^3` from the general-dimensional theorem, and
   the earlier all-size formula `C_old(d) = 442368 d^2 (d + 1)^2`, for integer `d = 1,...,8`.
@@ -32,6 +33,23 @@ simulated values.
   source. `paper/figures/dimension-ceilings.png` is the README export of that plot.
 - `paper/figures/make_figures.py` generates the two vector PDFs and the PNG export from the
   source proof structure and exact formulas.
+
+## Bibliography and build checks
+
+Page ranges render with “to”; the Lang-Firsov title uses a hyphen. No bibliographic facts
+changed. CI checks the tracked and rebuilt PDF text and public source prose for en and em
+dashes. Both CI jobs retain their exact-byte pins for the current manuscript artifacts;
+the existing replay pins and assertions are unchanged.
+
+## Statement corrections
+
+In Proposition “Dimension-free joint budget,” the sole change is punctuation in an inclusive
+equation range:
+
+- Old: `\eqref{eq:generalparams}--\eqref{eq:generalsource}`
+- New: `\eqref{eq:generalparams} through \eqref{eq:generalsource}` (line-wrapped in source).
+
+Both endpoints and the inclusive range are unchanged. No mathematical correction was made.
 
 ## Protected statement comparison
 
@@ -44,56 +62,58 @@ import re
 import subprocess
 from pathlib import Path
 
-names = ('theorem', 'lemma', 'proposition', 'corollary', 'conjecture')
-env = re.compile(r'\\begin\{(' + '|'.join(names) + r')\}(.*?)\\end\{\1\}', re.S)
-refs = re.compile(r'\\(?:label|ref|eqref)\s*\{[^}]*\}')
-ranged_refs = re.compile(r'\\eqref\{eq:generalparams\}\s*(?:--|through)\s*\\eqref\{eq:generalsource\}')
+names = ('theorem', 'lemma', 'proposition', 'corollary', 'conjecture', 'definition')
+env = re.compile(rb'\\begin\{(' + b'|'.join(name.encode() for name in names) + rb')\}(.*?)\\end\{\1\}', re.S)
+refs = re.compile(rb'\\(?:label|ref|eqref)\s*\{[^}]*\}')
+ranged_refs = re.compile(rb'\\eqref\{eq:generalparams\}(?:--| through\s+)\\eqref\{eq:generalsource\}')
 
-def statements(text):
+def statements(source, *, allow_range_punctuation=False):
     out = []
-    for kind, body in env.findall(text):
-        body = ranged_refs.sub('equation-range', body)
-        out.append((kind, ' '.join(refs.sub('', body).split())))
-    return out
+    for kind, body in env.findall(source):
+        if allow_range_punctuation and kind == b'proposition' and body.startswith(b'[Dimension-free joint budget]'):
+            body, count = ranged_refs.subn(b'equation-range', body)
+            assert count == 1
+        out.append((kind.decode(), b' '.join(refs.sub(b'', body).split())))
+    return collections.Counter(out)
 
-def counts(items):
-    return collections.Counter(kind for kind, _ in items)
+def baseline(path):
+    return subprocess.check_output(['git', '-C', '.', 'show', f'origin/main:{path}'])
 
-origin = subprocess.check_output(['git', 'show', 'origin/main:paper/main.tex'], text=True)
-readable = Path('paper/main.tex').read_text(encoding='utf-8')
-old_statements = statements(origin)
-new_statements = statements(readable)
-assert collections.Counter(old_statements) == collections.Counter(new_statements)
+origin = baseline('paper/main.tex')
+readable = Path('paper/main.tex').read_bytes()
+old_statements, new_statements = map(statements, (origin, readable))
+before = sum((old_statements & new_statements).values())
+assert before == 14
+assert statements(origin, allow_range_punctuation=True) == statements(readable, allow_range_punctuation=True)
 
-ai_pattern = re.compile(r'\\section\*\{AI assistance\}.*?(?=\\section|\\appendix|\\end\{document\})', re.S)
-assert ai_pattern.search(origin).group(0) == ai_pattern.search(readable).group(0)
-disclosure = re.compile(r'(?m)^This preprint has not been peer reviewed\.$')
-assert disclosure.findall(origin) == disclosure.findall(readable) == ['This preprint has not been peer reviewed.']
+ai = re.compile(rb'\\section\*\{AI assistance\}.*?(?=\\appendix)', re.S)
+assert ai.search(origin)[0] == ai.search(readable)[0]
+disclosure = b'This preprint has not been peer reviewed.'
+assert origin.count(disclosure) == readable.count(disclosure) == 1
+heading = b'## Review and AI assistance\n'
+assert baseline('README.md').split(heading, 1)[1] == Path('README.md').read_bytes().split(heading, 1)[1]
 
 for label, items in (('origin', old_statements), ('readable', new_statements)):
-    summary = ', '.join(f'{kind}={counts(items)[kind]}' for kind in sorted(counts(items)))
+    counts = collections.Counter(kind for kind, _ in items.elements())
+    assert sum(counts.values()) == 15
+    summary = ', '.join(f'{kind}={counts[kind]}' for kind in names)
     print(f'{label} counts: {summary}')
-print(f'normalized statement comparison: PASS ({len(old_statements)} statements match)')
-print('AI assistance block: byte-identical')
-print('peer-review sentence: exactly once and byte-identical')
+print(f'normalized match before the punctuation exception: {before}/15')
+print('normalized match after the punctuation exception: 15/15')
+print('manuscript and README disclosure blocks: byte-identical')
 PY
 ```
 
 Output:
 
 ```text
-origin counts: corollary=1, lemma=8, proposition=4, theorem=2
-readable counts: corollary=1, lemma=8, proposition=4, theorem=2
-normalized statement comparison: PASS (15 statements match)
-AI assistance block: byte-identical
-peer-review sentence: exactly once and byte-identical
+origin counts: theorem=2, lemma=8, proposition=4, corollary=1, conjecture=0, definition=0
+readable counts: theorem=2, lemma=8, proposition=4, corollary=1, conjecture=0, definition=0
+normalized match before the punctuation exception: 14/15
+normalized match after the punctuation exception: 15/15
+manuscript and README disclosure blocks: byte-identical
 ```
 
-The comparison extracts every theorem, lemma, proposition, corollary and conjecture
-environment from `origin/main:paper/main.tex` and the readable source. It normalizes
-whitespace and `\label`, `\ref` and `\eqref` commands before comparing the full
-statement multiset. In the dimension-free joint-budget proposition, one equation-reference
-range uses the word `through` instead of TeX `--` to avoid an en dash; the comparison
-normalizes that specific reference range only. Its inequalities, conditions and hypotheses
-are otherwise unchanged. The AI assistance block and peer-review sentence are checked
-separately without normalization.
+The comparison normalizes whitespace and `\label`, `\ref` and `\eqref` commands and compares
+the statement multiset. The second pass normalizes only the range in “Dimension-free joint
+budget.” The disclosure blocks are compared as bytes without normalization.
