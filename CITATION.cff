@@ -17,8 +17,8 @@ abstract: >-
   the reviewed original manuscript source, the original 15-page deposited PDF and a
   standalone, standard-library certificate program that recomputes every finite arithmetic
   witness in exact rational and outward-interval arithmetic, with guarded mutant tests.
-  This repository also carries a readable 18-page revision that has not been deposited; the preprint
-  and replay DOIs continue to identify their original deposits.
+  This repository also carries a readable 18-page revision at paper/main.pdf that has not been
+  deposited; the preprint and replay DOIs continue to identify their original deposits.
 references:
   - type: article
     status: preprint

@@ -5,11 +5,15 @@ Davis Rens, SuperMatics Inc., [ORCID 0000-0001-5839-5197](https://orcid.org/0000
 
 ## Summary
 
-The paper proves that equal-time on-site electron-pair correlations in the spinful Holstein model decay exponentially above a strong-coupling ceiling. In three dimensions it bounds `k_B T_pair` by `27900 t^2/U` on all tori of side `N >= 4` and by `22800 t^2/U` on even tori; in every integer dimension `d >= 1` the corresponding bounds are `5750 d^3 t^2/U` and `4600 d^3 t^2/U`. The finite-volume bounds are grand-canonical, uniform in every phonon frequency `Omega > 0` and real common chemical potential, and require no smallness condition on `t/U`. They transfer to translation-invariant thermodynamic limits at interior density, for both total-number canonical states and balanced separately fixed spin-number states. The plot shows exact coefficients in these bounds for integer `d = 1,...,8`, not measured temperatures.
+The paper proves that equal-time on-site electron-pair correlations in the spinful Holstein model decay exponentially above a strong-coupling ceiling.
 
-![Exact theorem ceiling constants for integer dimensions 1 through 8; plotted bounds, not measurements](paper/figures/dimension-ceilings.png)
+Write `T_pair` for that ceiling, `k_B` for Boltzmann's constant, `t` for hopping, `F` for electron-phonon coupling, and `K` for the oscillator force constant, so `U = F^2/K` is the coupling energy. Let `d` be the dimension, `N` the torus side length, `Omega` the phonon frequency, `mu_c` the common chemical potential, `beta = 1/(k_B T)` the inverse thermal energy at temperature `T`, `dist(x,y)` the graph distance between sites `x` and `y`, and `rho` the total particle density.
 
-Here `t` is the hopping, `F` the electron-phonon coupling, `K` the oscillator force constant, `U = F^2/K` the coupling energy, `k_B` Boltzmann's constant, `T_pair` the ceiling for exponential pair decay, `beta = 1/(k_B T)` the inverse thermal energy, `mu_c` the common chemical potential, and `dist(x,y)` graph distance.
+In three dimensions the paper bounds `k_B T_pair` by `27900 t^2/U` on all tori with `N >= 4` and by `22800 t^2/U` on even tori; in every integer dimension `d >= 1` the corresponding bounds are `5750 d^3 t^2/U` and `4600 d^3 t^2/U`. The finite-volume bounds are grand-canonical, uniform in every phonon frequency `Omega > 0` and real common chemical potential, and require no smallness condition on `t/U`. They transfer to translation-invariant thermodynamic limits at interior density, for both total-number canonical states and balanced separately fixed spin-number states.
+
+The plot shows `C`, the dimensionless coefficient in `k_B T_pair <= C t^2/U`. It compares the general-dimensional bounds, not the sharper cubic bounds, at integers `d = 1,...,8` with the earlier all-size bound at integers `d = 3,...,8`. These are exact coefficients, not measured temperatures.
+
+![General-dimensional ceiling constants at integers 1 through 8 and the earlier all-size constant at integers 3 through 8](paper/figures/dimension-ceilings.png)
 
 | Result | Conditions and scope | Bound | Status |
 | :-- | :-- | :-- | :-- |
@@ -30,8 +34,6 @@ is not a new deposition. The current manuscript source, PDF and complete replay
 supplement are pinned byte for byte through [`MANIFEST.sha256`](MANIFEST.sha256) and
 [`replay/SHA256SUMS`](replay/SHA256SUMS).
 
-**Erratum (punctuation only).** In “Dimension-free joint budget,” the equation range now uses “through” in place of the dash. Both endpoints and the inclusive range are unchanged; no mathematical statement has changed.
-
 ## The result
 
 For the spinful nearest-neighbour Holstein model on the cubic torus `(Z/NZ)^3`, with
@@ -51,11 +53,11 @@ For every integer `d >= 1` and every `N >= 4` the same scheme gives coefficients
 `t/U`. They transfer to translation-invariant thermodynamic limits at interior density,
 for both total-number canonical states and balanced separately fixed spin-number states.
 
-The earlier released hypercubic constant is `C_old(d) = 442368 d^2 (d+1)^2`, with
-`C_old(3) = 63700992`. The cubic constant here is smaller by the exact factor
-`1769472/775 = 2283.19...` on all cubic tori and `1327104/475 = 2793.90...` on even cubic
-tori, and the growth of the constant with the dimension falls from the fourth power to the
-cube.
+The earlier released all-size hypercubic bound applies in integer dimensions `d >= 3`,
+with `C_old(d) = 442368 d^2 (d+1)^2` and `C_old(3) = 63700992`. The cubic constant here
+is smaller by a factor of exactly `1769472/775` (approximately `2283.19`) on all cubic tori
+and `1327104/475` (approximately `2793.90`) on even cubic tori. The growth of the constant
+with the dimension falls from the fourth power to the cube.
 
 The proof combines an exact signless oscillator contraction in the Lang-Firsov form, a
 connected-support expansion of the pair correlation with a signless trajectory majorant,

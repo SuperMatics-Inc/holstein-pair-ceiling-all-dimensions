@@ -128,7 +128,8 @@ def make_dimension_ceilings() -> None:
     dimensions = list(range(1, 9))
     all_sizes = [5750 * d**3 for d in dimensions]
     even_sizes = [4600 * d**3 for d in dimensions]
-    earlier_all_sizes = [442368 * d**2 * (d + 1) ** 2 for d in dimensions]
+    earlier_dimensions = range(3, 9)
+    earlier_all_sizes = [442368 * d**2 * (d + 1) ** 2 for d in earlier_dimensions]
 
     fig, ax = plt.subplots(figsize=(8.0, 4.65))
     ax.plot(
@@ -138,7 +139,7 @@ def make_dimension_ceilings() -> None:
         marker="o",
         markersize=6.0,
         color=BLUE,
-        label=r"All sizes: $5750d^3$",
+        label=r"General-dimensional, all sizes: $5750d^3$",
     )
     ax.plot(
         dimensions,
@@ -147,23 +148,23 @@ def make_dimension_ceilings() -> None:
         marker="s",
         markersize=5.7,
         color=VERMILLION,
-        label=r"Even sizes: $4600d^3$",
+        label=r"General-dimensional, even sizes: $4600d^3$",
     )
     ax.plot(
-        dimensions,
+        earlier_dimensions,
         earlier_all_sizes,
         linestyle="none",
         marker="^",
         markersize=6.2,
         color=GREEN,
-        label=r"Earlier all-size bound: $442368d^2(d+1)^2$",
+        label=r"Earlier, all sizes ($d\geq3$): $442368d^2(d+1)^2$",
     )
     ax.set_yscale("log")
     ax.set_xlim(0.65, 8.35)
     ax.set_ylim(3e3, 4e9)
     ax.set_xticks(dimensions)
-    ax.set_xlabel("Dimension d (integer)")
-    ax.set_ylabel("Ceiling constant C")
+    ax.set_xlabel(r"Dimension $d$ (integer)")
+    ax.set_ylabel(r"Ceiling coefficient $C$")
     ax.set_title("Exact strong-coupling ceiling constants")
     ax.grid(axis="y", which="major", color="#D8D8D8", linewidth=0.7)
     ax.grid(axis="y", which="minor", color="#EEEEEE", linewidth=0.45)

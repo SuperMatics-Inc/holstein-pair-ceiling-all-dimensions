@@ -10,13 +10,13 @@ certificate inputs are unchanged.
 
 | File | Size (bytes) | SHA-256 |
 | :-- | --: | :-- |
-| `paper/main.tex` | 52172 | `fc82dfcd0fc0075b621f5a0aa25f7098d30c9c9a56e4b540adb716b63b273781` |
+| `paper/main.tex` | 52478 | `aa6ca75cd7c4f6e7c77d432b5b8ceeeeea5d14befe75465a72e1398989928fe8` |
 | `paper/refs.bib` | 2373 | `3680bc691d6d6b33b63370e3e7ccb08e71f9792f750edc5f5f665a60fcdc6104` |
-| `paper/main.pdf` | 207171 | `ac3a2e773edc891d9165e4490d097eca54bbfa2a77f7111c0e0fb1c49dc26401` |
-| `paper/figures/make_figures.py` | 4882 | `8ea280f6da6388f986e3b29a27142a754f40b62906d6b00e328de50cb872e5c2` |
+| `paper/main.pdf` | 208622 | `1b73c61f3aedd42879f0652dddd825861c4410b419d186994c2bb836cff3e97b` |
+| `paper/figures/make_figures.py` | 4993 | `4ee0cd28d2432b4f37d5ba3b78a2b6bbf6a40966b7e1c2c81b1ead4fd6955e4e` |
 | `paper/figures/argument-map.pdf` | 20055 | `041c8431054652a143abc0a796ce0def96f55d42c15116fae77498e711834226` |
-| `paper/figures/dimension-ceilings.pdf` | 18297 | `0938c5d43666fed401087e8bb7331cf00b72dfa11669078d9c63ba990ee0c169` |
-| `paper/figures/dimension-ceilings.png` | 47208 | `74d5ca16f8de190a290a98749622b56e6fe3e73b273f8fc0c0ae1eb9ca529807` |
+| `paper/figures/dimension-ceilings.pdf` | 19382 | `ada0625ba8d3495f33dc3f215a8992b00570e16d751c3017ef46ff06ac8143d9` |
+| `paper/figures/dimension-ceilings.png` | 52898 | `18f2db11921cdcb295b02a0841b3f8024cdaee0837f036132195dabe61594fb3` |
 | `replay/replay.py` | 22466 | `9f447e681545357281b316b43fa483e9d41631990c4f9644ce25375c1fa4a84b` |
 | `replay/README.md` | 4694 | `95580bf4df44c3671c5eeeb80ad5d4896d7a6c33f1a928450b61fecb2042f78b` |
 | `replay/SHA256SUMS` | 152 | `3fe3d409a01a297120e27d45a24be7d333c93771c158bd94d8c82a0b7a143bb2` |
@@ -43,13 +43,14 @@ To regenerate the figures separately, run
 `SOURCE_DATE_EPOCH=1795132800 python -B paper/figures/make_figures.py` with Matplotlib.
 
 The figure script writes the proof roadmap and exact dimension-ceiling plot as vector PDFs,
-plus the dimension-ceiling PNG used in the README. The plotted values use the theorem formulas
-for integer `d = 1,...,8`; they are not measurements. The roadmap reflects the source's proof
+plus the dimension-ceiling PNG used in the README. The plot uses the general-dimensional
+theorem formulas at integers `d = 1,...,8` and the earlier all-size formula at integers
+`d = 3,...,8`. These are bounds, not measurements. The roadmap reflects the source's proof
 structure.
 
 The observed Tectonic build exited 0. Its log has 0 `Overfull` lines, 0 `Underfull` lines, no
 undefined references or citations, and no TeX warnings. The output is 18 pages and its SHA-256
-is `ac3a2e773edc891d9165e4490d097eca54bbfa2a77f7111c0e0fb1c49dc26401`. The CI paper job
+is `1b73c61f3aedd42879f0652dddd825861c4410b419d186994c2bb836cff3e97b`. The CI paper job
 rebuilds the manuscript, checks its extracted text against the tracked PDF, and runs
 `ci/verify_text.py` on the title, identifiers, theorem constants and peer-review disclosure.
 

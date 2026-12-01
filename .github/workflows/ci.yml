@@ -30,9 +30,9 @@ jobs:
       # Pin the readable manuscript and current PDF; replay artifacts retain their original pins.
       - name: Readable paper bytes match their recorded digests
         run: |
-          sha256sum paper/main.tex | grep -qx 'fc82dfcd0fc0075b621f5a0aa25f7098d30c9c9a56e4b540adb716b63b273781  paper/main.tex'
+          sha256sum paper/main.tex | grep -qx 'aa6ca75cd7c4f6e7c77d432b5b8ceeeeea5d14befe75465a72e1398989928fe8  paper/main.tex'
           sha256sum paper/refs.bib | grep -qx '3680bc691d6d6b33b63370e3e7ccb08e71f9792f750edc5f5f665a60fcdc6104  paper/refs.bib'
-          sha256sum paper/main.pdf | grep -qx 'ac3a2e773edc891d9165e4490d097eca54bbfa2a77f7111c0e0fb1c49dc26401  paper/main.pdf'
+          sha256sum paper/main.pdf | grep -qx '1b73c61f3aedd42879f0652dddd825861c4410b419d186994c2bb836cff3e97b  paper/main.pdf'
           sha256sum replay/replay.py | grep -qx '9f447e681545357281b316b43fa483e9d41631990c4f9644ce25375c1fa4a84b  replay/replay.py'
           sha256sum replay/README.md | grep -qx '95580bf4df44c3671c5eeeb80ad5d4896d7a6c33f1a928450b61fecb2042f78b  replay/README.md'
 
@@ -121,9 +121,9 @@ jobs:
       - name: Tracked readable bytes match their recorded digests
         run: |
           cp paper/main.pdf /tmp/released.pdf
-          sha256sum paper/main.tex | grep -qx 'fc82dfcd0fc0075b621f5a0aa25f7098d30c9c9a56e4b540adb716b63b273781  paper/main.tex'
+          sha256sum paper/main.tex | grep -qx 'aa6ca75cd7c4f6e7c77d432b5b8ceeeeea5d14befe75465a72e1398989928fe8  paper/main.tex'
           sha256sum paper/refs.bib | grep -qx '3680bc691d6d6b33b63370e3e7ccb08e71f9792f750edc5f5f665a60fcdc6104  paper/refs.bib'
-          sha256sum /tmp/released.pdf | grep -qx 'ac3a2e773edc891d9165e4490d097eca54bbfa2a77f7111c0e0fb1c49dc26401  /tmp/released.pdf'
+          sha256sum /tmp/released.pdf | grep -qx '1b73c61f3aedd42879f0652dddd825861c4410b419d186994c2bb836cff3e97b  /tmp/released.pdf'
 
       - name: Rebuild the manuscript with the pinned epoch
         working-directory: paper

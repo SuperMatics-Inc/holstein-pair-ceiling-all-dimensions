@@ -5,8 +5,8 @@ Revision date: 30 November 2026. Baseline: `origin/main` at
 
 The deposited manuscript had 15 pages, size 160763 bytes and SHA-256
 `3dfdcf009cd20cf115b32570c195ef86dc07b74a3994e01eebad204d35f6108c`. The readable
-revision has 18 pages, size 207171 bytes and SHA-256
-`ac3a2e773edc891d9165e4490d097eca54bbfa2a77f7111c0e0fb1c49dc26401`. The revision is
+revision has 18 pages, size 208622 bytes and SHA-256
+`1b73c61f3aedd42879f0652dddd825861c4410b419d186994c2bb836cff3e97b`. The revision is
 local and has not been deposited; the preprint and replay DOIs continue to identify their
 original deposits.
 
@@ -21,16 +21,22 @@ remain under “Model, statements and comparison”; “Proof idea and scope” 
 The full derivations and proofs remain in Appendices A through J. All 15 theorem-like
 statements, including eight lemmas and four propositions, match under the comparison below.
 
+The model defines phonon momentum, phonon displacement, oscillator mass and spin-resolved
+site occupancy before the Hamiltonian. The README defines its notation before stating the
+bounds and defines the plot coefficient before the plot. It keeps the exact cubic comparison
+ratios and marks their decimals as approximations.
+
 ## Figures and sources
 
 - `paper/figures/argument-map.pdf` is the schematic proof roadmap. Its nodes and order follow
   the argument and appendix structure in `paper/main.tex`; the arrow from dimensional bounds
   leads to the polymer criterion. It introduces no measured or simulated values.
-- `paper/figures/dimension-ceilings.pdf` plots the exact formulas
-  `C_all(d) = 5750 d^3` and `C_even(d) = 4600 d^3` from the general-dimensional theorem, and
-  the earlier all-size formula `C_old(d) = 442368 d^2 (d + 1)^2`, for integer `d = 1,...,8`.
-  These are theorem bounds, not measurements. The caption cites the theorem, formula and
-  source. `paper/figures/dimension-ceilings.png` is the README export of that plot.
+- `paper/figures/dimension-ceilings.pdf` plots the exact general-dimensional bounds
+  `C_all(d) = 5750 d^3` and `C_even(d) = 4600 d^3` at integers `d = 1,...,8`, not the
+  sharper cubic bounds. The earlier all-size formula `C_old(d) = 442368 d^2 (d + 1)^2`
+  applies to integer `d >= 3` and is plotted only at integers `d = 3,...,8`. These are
+  theorem bounds, not measurements. The caption cites the theorem, formula and source.
+  `paper/figures/dimension-ceilings.png` is the README export of that plot.
 - `paper/figures/make_figures.py` generates the two vector PDFs and the PNG export from the
   source proof structure and exact formulas.
 
@@ -50,6 +56,7 @@ equation range:
 - New: `\eqref{eq:generalparams} through \eqref{eq:generalsource}` (line-wrapped in source).
 
 Both endpoints and the inclusive range are unchanged. No mathematical correction was made.
+The README omits the punctuation-only note; the deposit provenance and disclosures are unchanged.
 
 ## Protected statement comparison
 
