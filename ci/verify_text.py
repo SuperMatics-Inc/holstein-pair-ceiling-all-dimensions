@@ -20,6 +20,7 @@ MARKERS = [
     "SuperMatics Inc.",
     "0000-0001-5839-5197",
     "This preprint has not been peer reviewed.",
+    "davisrens@gmail.com",
 
     "Koteck",  # a cited work appears in the bibliography
     # the two ceilings in three dimensions

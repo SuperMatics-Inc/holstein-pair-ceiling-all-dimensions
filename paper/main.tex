@@ -1,8 +1,9 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{float}
 \usepackage[hidelinks,pdfusetitle]{hyperref}
-\usepackage{microtype,array,longtable}
+\usepackage{microtype,array,longtable,graphicx}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\DOI}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
 \theoremstyle{plain}
@@ -21,7 +22,11 @@
 \setlength{\emergencystretch}{2em}
 \title{Certified cubic and general-dimensional strong-coupling ceilings\newline
 for electronic pair correlations in the Holstein model}
-\author{Davis Rens\\SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
+\author{Davis Rens\\
+\href{mailto:davisrens@gmail.com}{davisrens@gmail.com}\\
+% AFFILIATION: confirm with Davis at submission
+SuperMatics Inc.\\
+\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
 \date{}
 \begin{document}
 \maketitle
@@ -47,6 +52,35 @@ arithmetic, with independently implemented checks. These are bounds on the
 pair-correlation ceiling $T_{\mathrm{pair}}$, not determinations of a
 superconducting transition temperature $T_c$.
 \end{abstract}
+
+\section{Overview}\label{sec:overview}
+
+The question is how strong coupling limits the spatial reach of on-site electron-pair correlations in the spinful Holstein model. We prove exponential bounds for an equal-time, two-point pair correlator, uniform over the stated phonon frequencies, torus sizes and real common chemical potentials. This gives a nonperturbative, frequency-uniform constraint on a local pairing diagnostic without an additional smallness cutoff on $t/U$. In three dimensions, the all-size and even-size ceilings are $27900t^2/U$ and $22800t^2/U$. For every integer dimension $d\ge1$, the corresponding ceilings grow as $5750d^3t^2/U$ and $4600d^3t^2/U$.
+
+Here $N$ is the torus side length, $d$ the spatial dimension, and $t\ge0$ the hopping. The electron-phonon coupling is $F$, the oscillator force constant is $K>0$, and $U=F^2/K>0$. The phonon frequency is $\Omega>0$, and $\mu_c$ is any real common chemical potential. We write $\beta=1/(k_BT)$, with $k_B$ Boltzmann's constant; for sites $x,y$, $\dist(x,y)$ is graph distance. The operator $c_{x\sigma}$ annihilates a spin-$\sigma$ electron at $x$, and $\Delta_x=c_{x\downarrow}c_{x\uparrow}$ is the physical on-site pair field. For canonical states, $\rho$ denotes total particle density. The ceiling $T_{\mathrm{pair}}$ refers to exponential decay of this correlator, not to a measured transition temperature.
+
+Figure~\ref{fig:argument} sketches the proof route. Table~\ref{tab:overview} collects the quantitative results and their full scope conditions. The bounds concern this two-point function only: they make no claim about a material, and establish neither the presence nor the absence of a phase transition.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/argument-map.pdf}
+\caption{Proof roadmap for Theorems~\ref{thm:cubic} and~\ref{thm:general}. The sequence shows the signless trajectory majorant, bridge multiplicity, dimension-aware support bounds and polymer criterion. Source: the proof structure in \texttt{paper/main.tex}, Appendices~\ref{sec:contours} to~\ref{sec:canonical}.}\label{fig:argument}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{L{0.88in}L{2.75in}L{1.78in}L{0.72in}}
+\textbf{Result}&\textbf{Conditions and scope}&\textbf{Bound}&\textbf{Status and location}\\\hline
+Cubic pair decay&Spinful nearest-neighbour Holstein model on $(\mathbb Z/N\mathbb Z)^3$, every $N\ge4$, $t\ge0$, $U>0$, every $\Omega>0$ and every real common $\mu_c$, with no smallness condition on $t/U$. For all sizes, $\beta t^2/U\le1/27900$; for even $N\ge4$, $\beta t^2/U\le1/22800$.&For $x\ne y$, decay ratio $99/100$ with prefactor $11/100$. Ceilings: $27900t^2/U$ for all sizes and $22800t^2/U$ for even sizes.&proved; Theorem~\ref{thm:cubic}\\
+General-dimensional pair decay&Spinful nearest-neighbour Holstein model on $(\mathbb Z/N\mathbb Z)^d$, every integer $d\ge1$ and $N\ge4$, $t\ge0$, $U>0$, every $\Omega>0$ and every real common $\mu_c$, with no smallness condition on $t/U$. All sizes use $\beta t^2/U\le1/(5750d^3)$; even $N\ge4$ use $\beta t^2/U\le1/(4600d^3)$.&For $x\ne y$, decay ratio $99/100$ with prefactor $9/40$. Ceilings: $5750d^3t^2/U$ for all sizes and $4600d^3t^2/U$ for even sizes.&proved; Theorem~\ref{thm:general}\\
+Canonical transfer&Translation-invariant thermodynamic limits of total-number canonical states at each $\rho\in(0,2)$, and balanced separately fixed spin-number sectors at each such density. Not a uniform finite-volume estimate, an imbalanced-sector claim, or a result at nonzero pair source.&The corresponding theorem conclusions transfer under these conditions.&proved; Corollary~\ref{cor:canonical}\\\hline
+\end{tabular}
+\caption{Results at a glance. Each row states its model, conditions, boundary sizes, constants and ensemble scope.}\label{tab:overview}
+\end{table}
+
+The general-dimensional theorem uses one formula for every integer $d$, while the separate cubic theorem gives the sharper values at $d=3$. Both bounds control decay of the stated pair correlator above their ceilings; they are not predictions of an ordering temperature. The canonical conclusion applies to translation-invariant thermodynamic limits at interior density, not to a uniform finite-volume estimate for a chosen sector.
 
 \section{Model, statements and comparison}\label{sec:model}
 
@@ -135,7 +169,7 @@ for all $N\ge4$ and $4500$ for even $N$. Those released theorems are unchanged.
 The present general-dimensional bound is not claimed to improve their
 specialized two-dimensional constants.
 
-The model originates with Holstein~\cite{holstein1959}; Lang--Firsov
+The model originates with Holstein~\cite{holstein1959}; Lang-Firsov
 representations are discussed in~\cite{hohenadler2007}. Strong-coupling
 expansions for attractive Holstein and Hubbard models~\cite{freericks1993}
 provide qualitative context. Our argument is instead a nonperturbative
@@ -144,9 +178,37 @@ criterion~\cite{kotecky1986} and correlation-expansion framework~\cite{uelschi20
 No numerical estimate of $T_c$, finite-frequency pair-hopping formula, or
 new quantitative literature claim is used in the proof.
 
+Figure~\ref{fig:ceilings} compares the exact dimension-dependent constants with the earlier all-size expression. It displays integer dimensions only; the comparison does not assert global optimality.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\linewidth]{figures/dimension-ceilings.pdf}
+\caption{Exact ceiling constants for integer $d=1,\ldots,8$: $C_{\mathrm{all}}(d)=5750d^3$ and $C_{\mathrm{even}}(d)=4600d^3$ from Theorem~\ref{thm:general}, and the earlier all-size $C_{\mathrm{old}}(d)=442368d^2(d+1)^2$ from Section~\ref{sec:model}. The plotted quantities are constants in the bound $k_BT_{\mathrm{pair}}\le Ct^2/U$, not measured temperatures. Source: the exact formulas in \texttt{paper/main.tex}; plotted values are generated by \texttt{paper/figures/make\_figures.py}.}\label{fig:ceilings}
+\end{figure}
+
+\subsection{Proof idea and scope}\label{sec:proofidea}
+
+The proof first uses a local transformation to express the phonon contribution along each chronological trajectory as a positive contraction. Removing fermionic signs then gives a signless upper bound without restricting the hopping orders or the phonon frequency. A connected-support expansion organizes the remaining terms by the physical edges they use. Bridge parity forces each active bridge to carry at least two hops; proper edge colourings and rooted-support counts control the number and weight of those supports.
+
+An exact two-site trace bounds each bond contribution uniformly in the common chemical potential. For the pair correlator, a source expansion adds a bounded set of source edges, and a Kotecky-Preiss criterion controls the resulting connected clusters. In dimension $d$, the physical degree is $2d$; a Raney tree majorant controls the support tail, while a dimension-independent source budget gives the stated cubic dependence. Theorem~\ref{thm:cubic} is proved in Appendices~\ref{sec:contours} to~\ref{sec:cubicbudget} and~\ref{sec:source}; the dimension-dependent extension and canonical transfer are proved in Appendices~\ref{sec:general} to~\ref{sec:canonical}. The arithmetic checks and their limits are described in Appendix~\ref{sec:certificate}.
+
+The constants are not globally optimal, and the cubic growth in $d$ is not claimed to be asymptotically optimal. No measured critical temperature is predicted, no material is claimed, and no phase transition is proved or excluded.
+
+\section*{AI assistance}
+The analytical results, the design of the estimates, and the final text are the
+author's responsibility. Independent proof reviews of the argument and of the
+certificate program were carried out by separate AI systems, whose comments led to
+several corrections recorded in the present version. The manuscript, its LaTeX
+source, and the certificate program were drafted and edited with AI assistance under
+the author's direction and review.
+\addcontentsline{toc}{section}{AI assistance}
+
+This preprint has not been peer reviewed.
+
+\appendix
 \section{Chronological phonon contraction and physical supports}\label{sec:contours}
 
-The local Lang--Firsov transformation diagonalizes the atomic oscillator
+The local Lang-Firsov transformation diagonalizes the atomic oscillator
 coupling. After subtracting a constant, its atomic electronic Hamiltonian is
 \begin{equation}\label{eq:atomic}
 D_0=\frac{U}{2}\Nodd-\mu_c N_e,
@@ -200,7 +262,7 @@ w_{xy}(E)\frac{Z_{\Lambda\setminus V(E)}}{Z_\Lambda}.
 \end{equation}
 The dimension-independent support representation, bridge and trace lemmas
 are the same local lemmas used in the released two-dimensional
-proof~\cite{rensSharp}, Sections 3--6 and its oscillator appendix.
+proof~\cite{rensSharp}, Sections 3 through 6 and its oscillator appendix.
 We repeat their quantitative content and derive all geometric dependence below.
 
 \section{The exact bond and its fugacity supremum}\label{sec:bond}
@@ -485,7 +547,7 @@ unrounded 24-term rational Taylor sum with a positive geometric remainder,
 rational powers, and integer-square-root enclosures. They each cover the
 14 distinct pins on 101 accepted cells, plus~\eqref{eq:inftail}.
 All branch and enclosure decisions are exact integer or rational comparisons.
-Section~\ref{sec:certificate} describes the arithmetic independently of its
+Appendix~\ref{sec:certificate} describes the arithmetic independently of its
 floating-point display output.
 \end{proof}
 
@@ -573,7 +635,7 @@ arrival leaves $p$ physical slots and one forward source slot.
 This gives~\eqref{eq:twovar}, also when labels are parallel. The rectangle
 $1\le P\le T$, $1\le S\le S_\mathrm{hi}$ is invariant under monotone iteration
 from $(1,1)$. Differentiating both implicit equations, including the dependence
-of $S$ on $P$, gives~\eqref{eq:den}--\eqref{eq:Ds}.
+of $S$ on $P$, gives~\eqref{eq:den} and~\eqref{eq:Ds}.
 The term $2p=4d$, equal to 12 at $d=3$, must be retained.
 All series coefficients are nonnegative, so evaluation at the rectangle
 boundary bounds their derivatives. The sum over at least one source label is
@@ -605,7 +667,7 @@ $|Z_{\Lambda\setminus S}/Z_\Lambda|\le B^{|S|}$, and at zero source
 \]
 \end{lemma}
 \begin{proof}
-Use the Koteck\'y--Preiss criterion~\cite{kotecky1986} with
+Use the Koteck\'y-Preiss criterion~\cite{kotecky1986} with
 $a(E)=|V(E)|\ln B$ and the additional physical-edge decay penalty
 $b(E)=|E_\phys|\ln(1/q)$. A vertex sum bounded by $\ln B$ implies the
 incompatibility sum by a union bound over the vertices of the test polymer.
@@ -749,15 +811,15 @@ J&=2\alpha E_\alpha^2\overline S^3/\overline D,\label{eq:J}\\
 \overline D_S&=E_\alpha\overline S^2+w_sJ,\label{eq:DbarS}\\
 S_{\src}&\le Bw_s[J+2E_\alpha\overline S\,\overline D_S].\label{eq:generalsource}
 \end{align}
-These follow directly from~\eqref{eq:Dp}--\eqref{eq:srcbudget}: substitute
+These follow directly from~\eqref{eq:Dp} through~\eqref{eq:srcbudget}: substitute
 $w_p=(T-1)/(T^{p-1}S_\mathrm{hi}^2)$, use $p(T-1)=\alpha$,
 $T^{2p-1}\le E_\alpha^2$, and $\mathrm{den}\ge\overline D$.
 In particular $pT^{p-1}S_\mathrm{hi}^2D_P\le J$, which also bounds the
 implicit contribution in $D_S$. The source Jacobian factor $2p$ is retained.
 
 \begin{proposition}[Dimension-free joint budget]\label{prop:generalbudget}
-The rational upper bounds in~\eqref{eq:generalparams}--\eqref{eq:generalsource}
-satisfy~\eqref{eq:Kvalues},~\eqref{eq:onesource}, all scale constraints, and
+The rational upper bounds in~\eqref{eq:generalparams} through
+\eqref{eq:generalsource} satisfy~\eqref{eq:Kvalues},~\eqref{eq:onesource}, all scale constraints, and
 \[
 \begin{aligned}
 S_{\mathrm{tail}}&<0.215533397,&
@@ -781,7 +843,7 @@ Theorem~\ref{thm:general} for $d\ge2$.
 \subsection{Dimension one, without the \texorpdfstring{$c\ge4$}{c >= 4} shortcut}\label{sec:d1}
 
 For $d=1$, use $p=2$, $T=1+\alpha/2=47/40$ and the exact source equations
-\eqref{eq:sourceparams}--\eqref{eq:srcbudget}. Let $(c,K)$ be $(2,4600)$ for
+\eqref{eq:sourceparams} through~\eqref{eq:srcbudget}. Let $(c,K)$ be $(2,4600)$ for
 even sizes and $(3,5750)$ for all sizes. Set
 \[
 y=1/(8c),\qquad M_c=3/4+e^{c/16}+e^{c/2}/4.
@@ -887,10 +949,10 @@ meaning of the ceilings, not a numerical prediction for $T_c$.
 
 The supplement contains a standalone Python standard-library program
 \texttt{replay.py}. Its default invocation certifies both cubic witnesses and
-the general-dimensional majorant. The option \texttt{--verify} additionally
+the general-dimensional majorant. The option \texttt{-{}-verify} additionally
 runs the two complete cubic enumerators, the $N=7,8$ lift comparison, the
 two-dimensional count guards, recursive edge-colouring checks and independent
-bond interval arithmetic. The option \texttt{--mutants} requires all 19
+bond interval arithmetic. The option \texttt{-{}-mutants} requires all 19
 specified corruptions to fail with exit code one and a stated rejecting guard.
 The harness itself returns zero only when all are rejected. There is no
 unconditional corrupted-input failure branch.
@@ -928,19 +990,6 @@ asymptotic-dimensionality assertion. The local chronological oscillator and
 pair-source trace lemmas remain the shared analytical ingredients of the
 released proof~\cite{rensSharp}; the present paper supplies the full
 additional geometry, source and dimension-dependent estimates.
-
-\section*{AI assistance}
-The analytical results, the design of the estimates, and the final text are the
-author's responsibility. Independent proof reviews of the argument and of the
-certificate program were carried out by separate AI systems, whose comments led to
-several corrections recorded in the present version. The manuscript, its LaTeX
-source, and the certificate program were drafted and edited with AI assistance under
-the author's direction and review.
-\addcontentsline{toc}{section}{AI assistance}
-
-This preprint has not been peer reviewed.
-
-\appendix
 \section{The chronological oscillator identity}\label{app:oscillator}
 
 For a single oscillator, let $D(c\eta,u)=
@@ -971,6 +1020,7 @@ displacements. This identity includes all thermal winding and every
 finite positive frequency; no anti-adiabatic limit or low-frequency
 approximation is taken.
 
+\small
 \bibliographystyle{plain}
 \bibliography{refs}
 \end{document}

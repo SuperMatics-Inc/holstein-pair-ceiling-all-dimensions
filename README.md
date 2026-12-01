@@ -3,16 +3,30 @@ Research record: [Certified cubic and general-dimensional strong-coupling ceilin
 
 Davis Rens, SuperMatics Inc., [ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)
 
+## Summary
+
+Strong coupling limits how far on-site electron-pair correlations extend in the spinful Holstein model. In three dimensions, the paper proves exponential decay above ceilings `27900 t^2/U` for all torus sizes `N >= 4` and `22800 t^2/U` for even sizes; in every integer dimension `d >= 1`, the corresponding constants are `5750 d^3` and `4600 d^3`. The bounds are uniform in every phonon frequency `Omega > 0` and real common chemical potential, require no smallness condition on `t/U`, and transfer to translation-invariant thermodynamic canonical limits at interior density, including balanced separately fixed spin sectors. The plot shows exact theorem constants for integer `d = 1,...,8`, not measured temperatures.
+
+![Exact theorem ceiling constants for integer dimensions 1 through 8; plotted bounds, not measurements](paper/figures/dimension-ceilings.png)
+
+| Result | Conditions and scope | Bound | Status |
+| :-- | :-- | :-- | :-- |
+| Cubic pair decay | Spinful nearest-neighbour Holstein model on `(Z/NZ)^3`; every `N >= 4`, `t >= 0`, `U > 0`, every `Omega > 0`, and every real common `mu_c`, with no smallness condition on `t/U`; all sizes require `beta t^2/U <= 1/27900`, and even `N >= 4` requires `beta t^2/U <= 1/22800`. | For `x != y`, decay ratio `99/100` and prefactor `11/100`; ceilings `27900 t^2/U` for all sizes and `22800 t^2/U` for even sizes. | proved, Theorem “Cubic pair clustering” |
+| General-dimensional pair decay | Spinful nearest-neighbour Holstein model on `(Z/NZ)^d`; every integer `d >= 1`, `N >= 4`, `t >= 0`, `U > 0`, every `Omega > 0`, and every real common `mu_c`, with no smallness condition on `t/U`; all sizes require `beta t^2/U <= 1/(5750 d^3)`, and even `N >= 4` requires `beta t^2/U <= 1/(4600 d^3)`. | For `x != y`, decay ratio `99/100` and prefactor `9/40`; ceilings `5750 d^3 t^2/U` for all sizes and `4600 d^3 t^2/U` for even sizes. | proved, Theorem “A cubic-growth dimensional ceiling” |
+| Canonical transfer | Translation-invariant thermodynamic limits of total-number canonical states at each `rho in (0,2)`, and balanced separately fixed spin-number sectors at each such density; not a uniform finite-volume estimate, an imbalanced-sector claim, or a result at nonzero pair source. | The corresponding theorem conclusions transfer under these conditions. | proved, Corollary “Canonical thermodynamic limits” |
+
 | | |
-| --- | --- |
+| :-- | :-- |
 | Preprint | [10.5281/zenodo.24417313](https://doi.org/10.5281/zenodo.24417313) |
 | Replay supplement | [10.5281/zenodo.24417315](https://doi.org/10.5281/zenodo.24417315) |
-| Version | 1.0.0, 21 November 2026 |
-| Manuscript | [`paper/main.pdf`](paper/main.pdf), 15 pages |
+| Original version | 1.0.0, 21 November 2026 |
+| Manuscript | [`paper/main.pdf`](paper/main.pdf), 17 pages |
 
-This repository is the tagged release tree of that preprint. It holds the reviewed
-manuscript source, the released PDF and the complete replay supplement, pinned byte for
-byte through [`MANIFEST.sha256`](MANIFEST.sha256) and [`replay/SHA256SUMS`](replay/SHA256SUMS).
+This repository derives from the tagged release tree of that preprint. The DOIs above
+identify the original deposited preprint and replay supplement; this local readable copy
+is not a new deposition. The current manuscript source, PDF and complete replay
+supplement are pinned byte for byte through [`MANIFEST.sha256`](MANIFEST.sha256) and
+[`replay/SHA256SUMS`](replay/SHA256SUMS).
 
 ## The result
 
@@ -64,14 +78,19 @@ outward-interval arithmetic. It verifies arithmetic, not analysis.
 ## Contents
 
 | Path | What it is |
-| --- | --- |
-| `paper/main.pdf` | The released manuscript, 15 pages. |
+| :-- | :-- |
+| `paper/main.pdf` | The current readable manuscript, 17 pages. |
 | `paper/main.tex` | The LaTeX source that produces that PDF. |
 | `paper/refs.bib` | The bibliography. |
+| `paper/figures/argument-map.pdf` | The proof-structure diagram. |
+| `paper/figures/dimension-ceilings.pdf` | The exact theorem ceilings plotted by dimension. |
+| `paper/figures/dimension-ceilings.png` | The README export of the theorem-ceiling plot. |
+| `paper/figures/make_figures.py` | Reproducible source for the manuscript figures. |
 | `replay/replay.py` | The certificate program: standard library only, no data file, no network. |
 | `replay/README.md` | What the replay certifies, how to run it and its byte custody. |
 | `replay/SHA256SUMS` | Pins for the two files of the replay directory. |
 | `MANIFEST.sha256` | Pins for every other tracked file of this repository. |
+| `CHANGES-READABLE.md` | Revision record, build evidence and statement comparison. |
 | `CLAIMS.md` | The claim list, with each statement labelled and its evidence named. |
 | `BUILD.md` | How the PDF is built, with the compiler version and the pinned build inputs. |
 | `CITATION.cff` | Citation metadata for the preprint and the supplement. |
@@ -107,21 +126,21 @@ cd paper
 SOURCE_DATE_EPOCH=1795132800 tectonic -X compile --keep-logs main.tex
 ```
 
-`Tectonic 0.17.0` with that fixed epoch reproduces the released PDF; the log has no
+`Tectonic 0.17.0` with that fixed epoch reproduces the current manuscript PDF; the log has no
 overfull box, no underfull box and no undefined reference. [`BUILD.md`](BUILD.md) records
 the compiler, the driver, the pinned epoch and the digest of every build input.
 
 ### Continuous integration
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) pins the Tectonic release it
-installs, rebuilds the manuscript, checks the rebuilt text against the released PDF,
+installs, rebuilds the manuscript, checks the rebuilt text against tracked `paper/main.pdf`,
 verifies both manifests, builds the release archive from the commit, unpacks it and runs
 the replay's default, `--verify` and `--mutants` modes on the unpacked copy.
 
 ## Byte custody
 
-Every released file is a copy of reviewed bytes, and `MANIFEST.sha256` plus
-`replay/SHA256SUMS` pin all of them except the two manifests themselves:
+Every tracked file is pinned by `MANIFEST.sha256` or `replay/SHA256SUMS`; neither
+manifest hashes itself:
 
 ```sh
 sha256sum -c MANIFEST.sha256

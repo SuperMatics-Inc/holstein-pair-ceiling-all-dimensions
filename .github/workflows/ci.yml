@@ -18,7 +18,7 @@ env:
 
 jobs:
   replay:
-    name: Replay the certificate program on the release archive
+    name: Replay the certificate program on the clean Git archive
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -27,12 +27,12 @@ jobs:
         with:
           python-version: "3.13"
 
-      # The pinned sources are the reviewed bytes; the two pin files protect them as well.
-      - name: Pinned sources match the review
+      # Pin the readable manuscript and current PDF; replay artifacts retain their original pins.
+      - name: Readable paper bytes match their recorded digests
         run: |
-          sha256sum paper/main.tex | grep -qx '66e07649fb010c1dd5115a70447010b09f5602d3803279ce8016f50abd1ca1ab  paper/main.tex'
+          sha256sum paper/main.tex | grep -qx '9008f84c59a6746bcdce1642ce72677b9a2626db116e292f953e553c575fc78d  paper/main.tex'
           sha256sum paper/refs.bib | grep -qx 'dcf25882cc003db239fd14a17778e0b754787445d2c2461e5fe34392f3bb1555  paper/refs.bib'
-          sha256sum paper/main.pdf | grep -qx '3dfdcf009cd20cf115b32570c195ef86dc07b74a3994e01eebad204d35f6108c  paper/main.pdf'
+          sha256sum paper/main.pdf | grep -qx '4aeb59e29692e834aa5fc0394fbd2c1ae489803e7d2a5d218044bfc146c7980a  paper/main.pdf'
           sha256sum replay/replay.py | grep -qx '9f447e681545357281b316b43fa483e9d41631990c4f9644ce25375c1fa4a84b  replay/replay.py'
           sha256sum replay/README.md | grep -qx '95580bf4df44c3671c5eeeb80ad5d4896d7a6c33f1a928450b61fecb2042f78b  replay/README.md'
 
@@ -48,14 +48,14 @@ jobs:
           diff -u /tmp/tracked.txt /tmp/manifested.txt
           echo "manifest entries: $(wc -l < /tmp/manifested.txt)"
 
-      - name: Build the release archive and run the replay on the unpacked copy
+      - name: Build a clean archive and run the replay on the unpacked copy
         run: |
-          git archive --format=zip --prefix=holstein-pair-ceiling-all-dimensions-1.0.0/ \
+          git archive --format=zip --prefix=holstein-pair-ceiling-all-dimensions-readable/ \
             --output=/tmp/release.zip HEAD
           mkdir /tmp/unpacked
           unzip -q /tmp/release.zip -d /tmp/unpacked
           tracked="$(git ls-files | wc -l)"
-          cd /tmp/unpacked/holstein-pair-ceiling-all-dimensions-1.0.0
+          cd /tmp/unpacked/holstein-pair-ceiling-all-dimensions-readable
           test "$(find . -type f | wc -l)" -eq "$tracked"
           sha256sum -c --strict MANIFEST.sha256
           (cd replay && sha256sum -c --strict SHA256SUMS)
@@ -99,7 +99,7 @@ jobs:
           echo "default, verify and mutant modes passed on the unpacked archive"
 
   paper:
-    name: Build the manuscript with Tectonic and verify the released PDF
+    name: Build the readable manuscript and verify its PDF
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -118,12 +118,12 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           "$HOME/.local/bin/tectonic" --version
 
-      - name: Released bytes match the review
+      - name: Tracked readable bytes match their recorded digests
         run: |
           cp paper/main.pdf /tmp/released.pdf
-          sha256sum paper/main.tex | grep -qx '66e07649fb010c1dd5115a70447010b09f5602d3803279ce8016f50abd1ca1ab  paper/main.tex'
+          sha256sum paper/main.tex | grep -qx '88ba3eddaae1f1ac191136bc5e45773a0e98fbf47bbd3155e2b50fe57934fcb5  paper/main.tex'
           sha256sum paper/refs.bib | grep -qx 'dcf25882cc003db239fd14a17778e0b754787445d2c2461e5fe34392f3bb1555  paper/refs.bib'
-          sha256sum /tmp/released.pdf | grep -qx '3dfdcf009cd20cf115b32570c195ef86dc07b74a3994e01eebad204d35f6108c  /tmp/released.pdf'
+          sha256sum /tmp/released.pdf | grep -qx 'abaf373182de2ec7c098307dcc88d960f637c4eba17b75a16f07527db7aba028  /tmp/released.pdf'
 
       - name: Rebuild the manuscript with the pinned epoch
         working-directory: paper
@@ -134,7 +134,7 @@ jobs:
           test "$(grep -c 'undefined' main.log)" -eq 0 || { grep -n 'undefined' main.log; exit 1; }
           test "$(grep -c 'Warning' main.log)" -eq 0 || { grep -n 'Warning' main.log; exit 1; }
           pdfinfo main.pdf | tee /tmp/built.info
-          grep -qx 'Pages:[[:space:]]*15' /tmp/built.info
+          grep -qx 'Pages:[[:space:]]*17' /tmp/built.info
           grep -q 'Davis Rens' /tmp/built.info
           sha256sum main.pdf
           pdftotext -raw main.pdf /tmp/built.txt
@@ -147,9 +147,9 @@ jobs:
       - name: The released PDF carries the title, identifiers and disclosed status
         run: |
           pdfinfo /tmp/released.pdf | tee /tmp/released.info
-          grep -qx 'Pages:[[:space:]]*15' /tmp/released.info
+          grep -qx 'Pages:[[:space:]]*17' /tmp/released.info
           grep -qx 'Title:[[:space:]]*Certified cubic and general-dimensional strong-coupling ceilings for electronic pair correlations in the Holstein model' /tmp/released.info
-          grep -qx 'Author:[[:space:]]*Davis Rens, SuperMatics Inc., ORCID 0000-0001-5839-5197' /tmp/released.info
+          grep -qx 'Author:[[:space:]]*Davis Rens, davisrens@gmail.com, SuperMatics Inc., ORCID 0000-0001-5839-5197' /tmp/released.info
           PYTHONDONTWRITEBYTECODE=1 python3 ci/verify_text.py /tmp/released.txt
 
       - name: Public prose safeguards
